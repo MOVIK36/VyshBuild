@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отчёт · ВышBuild</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#232d3b;font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:6vh auto;padding:32px;background:white;border:1px solid #d5dbe2;border-radius:12px}
+h1{font-size:28px;margin:4px 0 18px}.passed,.failed{padding:10px 16px;border-left:4px solid}
+.passed{background:#e8f4ec;color:#225c36}.failed{background:#ffefeb;color:#883a29}
+dl{display:grid;grid-template-columns:7em 1fr;gap:8px}dt{color:#546272}dd{margin:0;overflow-wrap:anywhere}a{color:#2357a0}
+</style><main><small>ВышBuild / Отчёт о проверке</small><h1>{{.Assignment}}</h1>
+<p class="{{.Status}}"><strong>{{if .Success}}Проверка пройдена{{else}}Проверка не пройдена{{end}}</strong></p><p>{{.Details}}</p>
+<dl><dt>Студент</dt><dd>{{.Student}}</dd><dt>Файл</dt><dd>{{.Filename}}</dd><dt>Время (UTC)</dt><dd>{{.Created.Format "02.01.2006 15:04:05"}}</dd><dt>ID сдачи</dt><dd>{{.ID}}</dd></dl>
+<a href="/reports/{{.ID}}">Открыть JSON</a></main></html>
